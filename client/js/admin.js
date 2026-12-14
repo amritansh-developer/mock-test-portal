@@ -64,7 +64,7 @@ window.openGrading = async function(attemptId, studentName, subject) {
         
         html += `<h4>Section A Answers (Max 15)</h4>`;
         secAQs.forEach((q, index) => {
-            const ans = attempt.answers.sectionA.find(a => a.questionId.toString() === q.questionId.toString());
+           const ans = attempt.answers.sectionA.find(a => a.questionId.toString() === (q.questionId || q._id).toString());
             html += `
                 <div style="background: #fff; padding: 10px; margin-bottom: 10px; border-left: 3px solid #3498db;">
                     <p><b>Q${index + 1}:</b> ${q.questionText}</p>
@@ -75,13 +75,13 @@ window.openGrading = async function(attemptId, studentName, subject) {
 
         html += `<h4>Section B Answers (Max 15)</h4>`;
         secBQs.forEach((q, index) => {
-            const ans = attempt.answers.sectionB.find(a => a.questionId.toString() === q.questionId.toString());
+            const ans = attempt.answers.sectionB.find(a => a.questionId.toString() === (q.questionId || q._id).toString());
             html += `
                 <div style="background: #fff; padding: 10px; margin-bottom: 10px; border-left: 3px solid #9b59b6;">
                     <p><b>Q${index + 1}:</b> ${q.questionText}</p>
                     <p><b>Student Answer:</b> ${ans && ans.answerText ? ans.answerText : '<i>Blank</i>'}</p>
                 </div>
-            `;
+            `;  
         });
 
         html += `
