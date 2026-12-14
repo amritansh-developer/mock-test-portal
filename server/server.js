@@ -19,7 +19,6 @@ const PORT = process.env.PORT || 5000;
 
 // Connect to DB first, then start server
 mongoose.connect(process.env.MONGO_URI, {
-  autoSelectFamily: false,
   serverSelectionTimeoutMS: 15000,
 })
 .then(() => {
