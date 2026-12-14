@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MockMaster - Exam</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 900px;">
+        <!-- Header with Timer -->
+        <div class="exam-header">
+            <h2 id="examSubjectTitle">Subject Exam</h2>
+            <div class="timer" id="timerDisplay">02:00:00</div>
+            <button class="btn" style="width: auto; padding: 0.5rem 1.5rem;" id="submitBtn">Submit Exam</button>
+        </div>
+
+        <!-- Exam Form -->
+        <form id="examForm">
+            <!-- Section A -->
+            <h3 class="section-title">Section A: Attempt any 2 (7.5 Marks each)</h3>
+            <div id="sectionAContainer"></div>
+
+            <!-- Section B -->
+            <h3 class="section-title">Section B: Compulsory (7.5 Marks each)</h3>
+            <div id="sectionBContainer"></div>
+
+            <!-- Section C -->
+            <h3 class="section-title">Section C: Compulsory MCQs (2 Marks each)</h3>
+            <div id="sectionCContainer"></div>
+        </form>
+    </div>
+
+    <footer>Designed by Amritansh Shrivastva</footer>
+    
+    <script src="js/api.js"></script>
+    <script src="js/exam.js"></script>
+</body>
+</html>

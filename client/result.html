@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockMaster - Result</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .result-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .score-item h3 { margin-bottom: 0.5rem; color: #555; font-size: 1rem; }
+        .score-item p { font-size: 2rem; font-weight: bold; color: #2c3e50; margin: 0; }
+        .total-score p { color: #e74c3c; font-size: 2.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>MockMaster</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="history.html">My History</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="result-card">
+            <h2 style="text-align: center; color: #2c3e50;">Exam Result</h2>
+            <p style="text-align: center; font-size: 1.2rem; font-weight: bold;" id="resultSubjectName">Loading...</p>
+
+            <div class="score-board">
+                <div class="score-item">
+                    <h3>Section A</h3>
+                    <p id="scoreA">0</p>
+                </div>
+                <div class="score-item">
+                    <h3>Section B</h3>
+                    <p id="scoreB">0</p>
+                </div>
+                <div class="score-item">
+                    <h3>Section C (MCQ)</h3>
+                    <p id="scoreC">0</p>
+                </div>
+                <div class="score-item total-score" style="border-left: 2px solid #ccc; padding-left: 2rem;">
+                    <h3>Total</h3>
+                    <p id="scoreTotal">0 / 70</p>
+                </div>
+            </div>
+
+            <div id="statusMessage" style="text-align: center; margin-top: 1rem; font-weight: bold;"></div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" class="btn" style="width: auto; padding: 10px 20px;">Take Another Test</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>Designed by Amritansh Shrivastva</footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/result.js"></script>
+</body>
+</html>

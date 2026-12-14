@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MockMaster - Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .list-box { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .list-box ul { list-style: none; margin-top: 1rem; }
+        .list-box li { padding: 0.75rem; border-bottom: 1px solid #eee; cursor: pointer; }
+        .list-box li:hover { background: #f4f7f6; }
+        .grade-form { display: none; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Admin Dashboard</h1>
+        <div class="nav-links"><a href="#" id="logoutBtn">Logout</a></div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-grid">
+            <!-- All Students -->
+            <div class="list-box">
+                <h3>Registered Students</h3>
+                <ul id="studentList"></ul>
+            </div>
+
+            <!-- All Attempts -->
+            <div class="list-box">
+                <h3>All Test Attempts</h3>
+                <ul id="attemptList"></ul>
+            </div>
+        </div>
+
+        <!-- Grading Interface -->
+        <div class="list-box" style="margin-top: 2rem; display: none;" id="gradingBox">
+            <h3>Grade Attempt: <span id="gradeStudentName"></span></h3>
+            <div id="gradingContent"></div>
+        </div>
+    </div>
+
+    <footer>Designed by Amritansh Shrivastva</footer>
+    
+    <!-- Load API, then Admin Script -->
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

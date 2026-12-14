@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockMaster - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>MockMaster</h1>
+        <div class="nav-links">
+            <span id="welcomeMsg"></span>
+            <a href="history.html">My History</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 1rem;">Select a Subject to Begin</h2>
+        <div class="subjects-grid" id="subjectsGrid">
+            <!-- Subject cards injected by JS -->
+        </div>
+    </div>
+
+    <footer>
+        Designed by Amritansh Shrivastva
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Check if logged in
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+
+        // Show welcome message
+        const student = JSON.parse(localStorage.getItem('student'));
+        if (student) document.getElementById('welcomeMsg').innerText = `Hi, ${student.name}`;
+
+        // Logout logic
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'login.html';
+        });
+
+        // Render subjects
+        const subjects = [
+            { id: 'dsa-python', name: 'DSA using Python' },
+            { id: 'core-java', name: 'Core Java' },
+            { id: 'professional-communication', name: 'Professional Communication' },
+            { id: 'advanced-dbms', name: 'Advanced DBMS' },
+            { id: 'advanced-software-engineering', name: 'Advanced Software Engineering' }
+        ];
+
+        const grid = document.getElementById('subjectsGrid');
+        subjects.forEach(sub => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            card.innerHTML = `<h3>${sub.name}</h3><p>70 Marks | 2 Hours</p>`;
+            card.onclick = () => {
+                // Save selected subject and go to exam page
+                localStorage.setItem('currentSubject', sub.id);
+                window.location.href = 'exam.html';
+            };
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
