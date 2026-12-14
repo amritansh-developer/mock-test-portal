@@ -3,24 +3,35 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config();
 const Student = require('./models/Student');
 
-mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/mockmaster')
+// ⚠️ CHANGE THIS PASSWORD
+const NEW_ADMIN_PASSWORD = 'Amritansh$15o989';
+
+mongoose.connect(process.env.MONGO_URI)
   .then(async () => {
-    console.log('Connected to DB. Creating admin...');
-    const existingAdmin = await Student.findOne({ rollNumber: 'admin' });
-    if (existingAdmin) {
-      console.log('Admin already exists! Roll: admin, Pass: admin123');
-      process.exit(0);
-    }
+    console.log('Connected to DB...');
+
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('admin123', salt);
-    const admin = new Student({
-      name: 'Amritansh Shrivastva',
-      rollNumber: 'admin',
-      password: hashedPassword,
-      role: 'admin'
-    });
-    await admin.save();
-    console.log('✅ Admin created! Login: admin / admin123');
+    const hashedPassword = await bcrypt.hash(NEW_ADMIN_PASSWORD, salt);
+
+    let admin = await Student.findOne({ rollNumber: 'admin' });
+
+    if (admin) {
+      admin.password = hashedPassword;
+      admin.role = 'admin'; // ensure role stays admin
+      await admin.save();
+      console.log('✅ Admin password UPDATED');
+    } else {
+      admin = new Student({
+        name: 'Amritansh Shrivastva',
+        rollNumber: 'admin',
+        password: hashedPassword,
+        role: 'admin'
+      });
+      await admin.save();
+      console.log('✅ Admin CREATED');
+    }
+
+    console.log('Login: admin / ' + NEW_ADMIN_PASSWORD);
     process.exit(0);
   })
   .catch(err => { console.error(err); process.exit(1); });
