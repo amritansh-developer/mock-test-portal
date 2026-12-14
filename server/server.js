@@ -19,12 +19,12 @@ const PORT = process.env.PORT || 5000;
 
 // Connect to DB first, then start server
 mongoose.connect(process.env.MONGO_URI, {
-  autoSelectFamily: false,          // fixes Render + Atlas IPv6 timeout issue
-  serverSelectionTimeoutMS: 15000,  // give Atlas 15s to respond
+  autoSelectFamily: false,
+  serverSelectionTimeoutMS: 15000,
 })
 .then(() => {
   console.log('MongoDB Connected Successfully');
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`MockMaster Backend running on port ${PORT}`);
   });
 })
